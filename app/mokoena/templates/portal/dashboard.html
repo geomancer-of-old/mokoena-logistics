@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+<h1 class="h2 mb-4">Welcome back, {{ customer.first_name }}</h1>
+
+<div class="row g-4 mb-5">
+  <div class="col-6 col-lg-3"><div class="stat"><b>{{ counts.active or 0 }}</b><span>active shipments</span></div></div>
+  <div class="col-6 col-lg-3"><div class="stat"><b>{{ counts.out_today or 0 }}</b><span>out for delivery</span></div></div>
+  <div class="col-6 col-lg-3"><div class="stat"><b>{{ counts.delivered_30d or 0 }}</b><span>delivered in 30 days</span></div></div>
+  <div class="col-6 col-lg-3"><div class="stat stat-accent"><b>R{{ '{:,.2f}'.format(unpaid).replace(',', ' ') }}</b><span>outstanding</span></div></div>
+</div>
+
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+  <h2 class="h4 mb-0">Recent shipments</h2>
+  <a href="{{ url_for('portal.shipments') }}" class="text-accent">See all</a>
+</div>
+{% if recent %}
+<div class="rates scroll">
+  <table class="table align-middle">
+    <thead><tr><th>Tracking</th><th>Recipient</th><th>To</th><th>Status</th><th>Booked</th></tr></thead>
+    <tbody>
+    {% for s in recent %}
+      <tr>
+        <td><a class="text-accent fw-semibold" href="{{ url_for('portal.shipment_detail', code=s.tracking_code) }}">{{ s.tracking_code }}</a></td>
+        <td>{{ s.recipient_name }}</td>
+        <td>{{ s.dest_city }}</td>
+        <td>{% set st = s.status %}{% include "portal/_status.html" %}</td>
+        <td>{{ s.created_at.strftime('%d %b %Y') }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="lead-t">You haven't booked any shipments yet.</p>
+{% endif %}
+{% endblock %}

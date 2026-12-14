@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Invoices{% endblock %}
+{% block content %}
+<h1 class="h2 mb-4">Invoices</h1>
+{% if rows %}
+<div class="rates scroll">
+  <table class="table align-middle">
+    <thead><tr><th>Invoice</th><th>Period</th><th>Issued</th><th class="text-end">Amount</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for i in rows %}
+      <tr>
+        <td class="fw-semibold">{{ i.invoice_no }}</td>
+        <td>{{ i.period }}</td>
+        <td>{{ i.issued_at.strftime('%d %b %Y') }}</td>
+        <td class="text-end">R{{ '{:,.2f}'.format(i.amount_zar).replace(',', ' ') }}</td>
+        <td><span class="pill pill-inv-{{ i.status }}">{{ i.status|capitalize }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="lead-t">No invoices yet. Business accounts are invoiced at the end of each month.</p>
+{% endif %}
+{% endblock %}

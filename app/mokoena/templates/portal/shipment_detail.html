@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ s.tracking_code }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('portal.shipments') }}" class="text-accent d-inline-block mb-3"><i class="bi bi-arrow-left"></i> All shipments</a>
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+  <div>
+    <h1 class="h2 mb-1">{{ s.tracking_code }}</h1>
+    <div class="muted">{{ SERVICE_LABELS[s.service] }} · {{ s.speed }} · {{ s.weight_kg }} kg</div>
+  </div>
+  {% set st = s.status %}{% include "portal/_status.html" %}
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="svc-card p-4">
+      <h2 class="h5">Delivery details</h2>
+      <dl class="detail mb-0">
+        <dt>From</dt><dd>{{ s.origin_suburb }}, {{ s.origin_city }}</dd>
+        <dt>Recipient</dt><dd>{{ s.recipient_name }}<br>{{ s.recipient_phone }}</dd>
+        <dt>Address</dt><dd>{{ s.dest_address }}<br>{{ s.dest_suburb }}, {{ s.dest_city }}</dd>
+        <dt>Expected</dt><dd>{{ s.eta.strftime('%a %d %b, %H:%M') if s.eta else 'To be confirmed' }}</dd>
+        <dt>Price</dt><dd>R{{ '%.2f'|format(s.price_zar) }}</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="col-lg-7">
+    <div class="result">
+      <h2 class="h5 mb-3">Tracking history</h2>
+      <ol class="steps">
+        {% for e in events %}
+        <li class="{% if loop.last and s.status != 'delivered' %}now{% else %}done{% endif %}">
+          <div class="t">{{ STATUS_LABELS.get(e.status, e.status) }}</div>
+          <div class="m">{{ e.location }} · {{ e.created_at.strftime('%d %b %H:%M') }}{% if e.note %} · {{ e.note }}{% endif %}</div>
+        </li>
+        {% else %}
+        <li><div class="t">No scans yet</div></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+</div>
+{% endblock %}

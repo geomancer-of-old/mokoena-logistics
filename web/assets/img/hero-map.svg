@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" role="img" aria-label="Map of Gauteng delivery routes from the Germiston depot">
+  <rect x="0" y="0" width="560" height="440" rx="28" fill="#0A4246"/>
+  <g stroke="#14595E" stroke-width="1">
+    <path d="M0 80H560M0 160H560M0 240H560M0 320H560M0 400H560M80 0V440M160 0V440M240 0V440M320 0V440M400 0V440M480 0V440"/>
+  </g>
+  <path d="M60 120 C140 60 260 50 340 80 C430 110 500 170 510 250 C520 330 440 390 340 400 C230 410 120 380 70 310 C30 250 20 170 60 120Z" fill="#0E4D52" stroke="#1B6E73" stroke-width="2"/>
+  <g fill="none" stroke="#F3DE9A" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9">
+    <path d="M300 250 C270 200 230 170 200 140"/>
+    <path d="M300 250 C330 200 360 150 380 110"/>
+    <path d="M300 250 C250 270 180 280 130 290"/>
+    <path d="M300 250 C350 280 400 300 450 290"/>
+    <path d="M300 250 C300 300 290 340 270 370"/>
+  </g>
+  <g font-family="Inter,Arial,sans-serif" font-size="14" fill="#FBF5E6" font-weight="500">
+    <circle cx="200" cy="140" r="7" fill="#FBF5E6"/><text x="214" y="135">Sandton</text>
+    <circle cx="380" cy="110" r="7" fill="#FBF5E6"/><text x="394" y="105">Pretoria</text>
+    <circle cx="130" cy="290" r="7" fill="#FBF5E6"/><text x="80" y="318">Soweto</text>
+    <circle cx="450" cy="290" r="7" fill="#FBF5E6"/><text x="420" y="318">Benoni</text>
+    <circle cx="270" cy="370" r="7" fill="#FBF5E6"/><text x="284" y="375">Alberton</text>
+  </g>
+  <circle cx="300" cy="250" r="26" fill="#F3DE9A" opacity=".25"/>
+  <circle cx="300" cy="250" r="14" fill="#F3DE9A"/>
+  <path d="M293 251l7-6 7 6v7h-14z" fill="#08363A"/>
+  <text x="330" y="245" font-family="Outfit,Arial,sans-serif" font-size="17" font-weight="700" fill="#F3DE9A">Germiston depot</text>
+  <g transform="translate(70 40)">
+    <rect x="0" y="0" width="130" height="58" rx="10" fill="#FBF5E6"/>
+    <path d="M130 14h26l18 22v22h-44z" fill="#F3DE9A"/>
+    <rect x="138" y="20" width="18" height="14" rx="2" fill="#0E4D52"/>
+    <text x="14" y="36" font-family="Outfit,Arial,sans-serif" font-size="17" font-weight="700" fill="#0E4D52">MOKOENA</text>
+    <circle cx="32" cy="62" r="12" fill="#08363A"/><circle cx="32" cy="62" r="5" fill="#F3DE9A"/>
+    <circle cx="146" cy="62" r="12" fill="#08363A"/><circle cx="146" cy="62" r="5" fill="#F3DE9A"/>
+  </g>
+  <g transform="translate(360 350)">
+    <rect width="170" height="62" rx="12" fill="#FBF5E6"/>
+    <rect x="12" y="14" width="34" height="34" rx="8" fill="#F3DE9A"/>
+    <path d="M20 26l9-5 9 5-9 5zM20 26v10l9 5V31zM38 26v10l-9 5V31z" fill="#0E4D52"/>
+    <text x="56" y="30" font-family="Inter,Arial,sans-serif" font-size="12" fill="#4B6466">MKL-240117</text>
+    <text x="56" y="48" font-family="Outfit,Arial,sans-serif" font-size="15" font-weight="600" fill="#0E4D52">Out for delivery</text>
+  </g>
+</svg>

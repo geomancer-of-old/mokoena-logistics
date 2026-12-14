@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Shipments{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+  <h1 class="h2 mb-0">Shipments <span class="muted fs-5">({{ total }})</span></h1>
+  <form method="get" class="d-flex gap-2 align-items-center">
+    <label for="fStatus" class="visually-hidden">Filter by status</label>
+    <select id="fStatus" name="status" class="form-select portal-select">
+      <option value="">All statuses</option>
+      {% for key, label in STATUS_LABELS.items() %}
+      <option value="{{ key }}" {% if key == status %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-teal btn-sm px-3 py-2" type="submit">Filter</button>
+  </form>
+</div>
+
+{% if rows %}
+<div class="rates scroll">
+  <table class="table align-middle">
+    <thead><tr><th>Tracking</th><th>Recipient</th><th>Destination</th><th>Service</th><th>Status</th><th>Booked</th></tr></thead>
+    <tbody>
+    {% for s in rows %}
+      <tr>
+        <td><a class="text-accent fw-semibold" href="{{ url_for('portal.shipment_detail', code=s.tracking_code) }}">{{ s.tracking_code }}</a></td>
+        <td>{{ s.recipient_name }}</td>
+        <td>{{ s.dest_suburb }}, {{ s.dest_city }}</td>
+        <td>{{ SERVICE_LABELS[s.service] }}</td>
+        <td>{% set st = s.status %}{% include "portal/_status.html" %}</td>
+        <td>{{ s.created_at.strftime('%d %b %Y') }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% if pages > 1 %}
+<nav class="mt-4" aria-label="Pages">
+  <ul class="pagination portal-pages">
+    {% for p in range(1, pages + 1) %}
+    <li class="page-item {% if p == page %}active{% endif %}">
+      <a class="page-link" href="{{ url_for('portal.shipments', page=p, status=status or None) }}">{{ p }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+{% else %}
+<p class="lead-t">No shipments match that filter.</p>
+{% endif %}
+{% endblock %}

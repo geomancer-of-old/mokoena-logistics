@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Customer login{% endblock %}
+{% block content %}
+<div class="auth-card p-4 p-lg-5">
+  <h1 class="h3 mb-1">Customer portal</h1>
+  <p class="muted mb-4">Book shipments, follow deliveries and download invoices.</p>
+  {% if error %}<div class="portal-error mb-3" role="alert">{{ error }}</div>{% endif %}
+  <form method="post" action="{{ url_for('auth.login') }}" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ next or '' }}">
+    <div class="mb-3">
+      <label for="lUser" class="form-label">Email</label>
+      <input id="lUser" name="username" type="email" class="form-control" autocomplete="username" value="{{ email or '' }}" required>
+    </div>
+    <div class="mb-3">
+      <label for="lPass" class="form-label">Password</label>
+      <input id="lPass" name="password" type="password" class="form-control" autocomplete="current-password" required>
+    </div>
+    <button class="btn btn-teal w-100" type="submit">Sign in</button>
+    <p class="small mt-3 mb-0 muted">No account yet? <a href="/business.html" class="text-accent">Open a business account</a>.</p>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mokoena Logistics</title>
+  <meta name="claude:search" content="Multi-page website for Mokoena Logistics, a fictional Gauteng courier and freight company, built with Bootstrap 5 in deep teal and cream. Visitors track parcels, read services and rates, open business accounts and contact the company.">
+  <meta name="description" content="Courier, pallet freight and warehousing across Gauteng from our Germiston depot.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css" rel="stylesheet">
+</head>
+<body data-page="index">
+  <nav class="navbar navbar-expand-lg nav-mk sticky-top py-2" data-bs-theme="dark" aria-label="Main">
+    <div class="container-xl">
+      <a class="navbar-brand brand" href="index.html"><img src="assets/img/logo.svg" alt=""> Mokoena Logistics</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto me-lg-3 gap-lg-2">
+          <li class="nav-item"><a class="nav-link" data-page="index" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" data-page="track" href="track.html">Track</a></li>
+          <li class="nav-item"><a class="nav-link" data-page="services" href="services.html">Services</a></li>
+          <li class="nav-item"><a class="nav-link" data-page="business" href="business.html">Business</a></li>
+          <li class="nav-item"><a class="nav-link" data-page="about" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" data-page="contact" href="contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn-butter btn-sm px-3 py-2" href="/login"><i class="bi bi-person-circle me-1"></i> Customer login</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="container-xl py-5">
+        <div class="row align-items-center g-5 py-lg-4">
+          <div class="col-lg-6">
+            <span class="chip mb-3"><i class="bi bi-geo-alt-fill"></i> Gauteng · same-day &amp; next-day</span>
+            <h1 class="mb-3">Parcels and freight, moved across Gauteng by people who know the roads.</h1>
+            <p class="mb-4">Courier, pallet freight and warehousing for homes and small businesses, from our depot in Germiston.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="track.html" class="btn btn-butter"><i class="bi bi-search me-1"></i> Track a parcel</a>
+              <a href="contact.html" class="btn btn-outline-light rounded-pill px-4 py-2 fw-semibold">Get a quote</a>
+            </div>
+            <div class="row hero-stats mt-5 pt-4 g-3">
+              <div class="col-4"><b>40</b><span>staff on the team</span></div>
+              <div class="col-4"><b>18</b><span>vehicles on the road</span></div>
+              <div class="col-4"><b>7 days</b><span>a week in Gauteng</span></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <img class="hero-art" src="assets/img/hero-map.svg" alt="Map of Gauteng delivery routes from the Germiston depot to Sandton, Pretoria, Soweto, Benoni and Alberton">
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="track py-5">
+      <div class="container-xl d-flex flex-column flex-lg-row gap-4 align-items-lg-center justify-content-between">
+        <h2 class="mb-0">Where's my parcel?</h2>
+        <form action="track.html" method="get" class="d-flex flex-column flex-sm-row gap-2 flex-grow-1" style="max-width:560px">
+          <label for="qtrk" class="visually-hidden">Tracking number</label>
+          <input id="qtrk" name="code" class="form-control" placeholder="e.g. MKL-240117" autocomplete="off" spellcheck="false">
+          <button class="btn btn-teal flex-shrink-0" type="submit">Track</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container-xl py-lg-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div><h2>What we move</h2><p class="lead-t mb-0">From a single envelope to a full pallet, every shipment is scanned at each handover.</p></div>
+          <a href="services.html" class="btn btn-teal">All services &amp; rates</a>
+        </div>
+        <div class="row g-4" id="svcGrid"></div>
+      </div>
+    </section>
+
+    <section class="how py-5">
+      <div class="container-xl py-lg-4">
+        <h2 class="mb-2">How a delivery works</h2>
+        <p class="lead-t mb-5">Book before the cut-off, and we handle the rest.</p>
+        <div class="row g-4 mb-5">
+          <div class="col-sm-6 col-lg-3"><div class="step"><div class="n">1</div><h3>Book</h3><p>Book online, by phone or through your business account. You get a tracking number right away.</p></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="step"><div class="n">2</div><h3>Collect</h3><p>A driver collects from your door, or you drop off at the Germiston depot.</p></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="step"><div class="n">3</div><h3>Sort &amp; route</h3><p>Parcels are scanned, sorted and routed overnight onto the best run.</p></div></div>
+          <div class="col-sm-6 col-lg-3"><div class="step"><div class="n">4</div><h3>Deliver</h3><p>You get an SMS when it's out for delivery, then proof of delivery with a signature.</p></div></div>
+        </div>
+        <div class="cutoffs p-4 p-lg-5">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-4"><h3 class="fs-4 mb-2">Typical delivery time</h3><p class="mb-0">Hours from collection to doorstep for a standard parcel, by area.</p></div>
+            <div class="col-lg-8" id="bars"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-5">
+      <div class="container-xl py-lg-4">
+        <div class="panel p-4 p-lg-5">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-8"><h2 class="mb-2">Running an online shop?</h2><p class="lead-t mb-0">Business accounts get monthly invoicing, scheduled daily collections and bulk booking from a spreadsheet.</p></div>
+            <div class="col-lg-4 text-lg-end"><a href="business.html" class="btn btn-teal">See business accounts</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-5">
+    <div class="container-xl">
+      <div class="row g-4">
+        <div class="col-md-5">
+          <div class="brand mb-2" style="font-size:20px">Mokoena Logistics</div>
+          <p class="mb-0" style="max-width:40ch">Courier, freight and warehousing across Gauteng.</p>
+        </div>
+        <div class="col-6 col-md-2"><h4>Services</h4><ul class="list-unstyled d-grid gap-1"><li><a href="services.html">Parcels</a></li><li><a href="services.html">Freight</a></li><li><a href="business.html">Business</a></li></ul></div>
+        <div class="col-6 col-md-2"><h4>Help</h4><ul class="list-unstyled d-grid gap-1"><li><a href="track.html">Track</a></li><li><a href="contact.html">Contact</a></li><li><a href="/login">Customer login</a></li></ul></div>
+        <div class="col-md-3"><h4>Legal</h4><ul class="list-unstyled d-grid gap-1"><li><a href="privacy.html">Privacy notice (POPIA)</a></li><li><a href="privacy.html#paia">PAIA manual</a></li></ul></div>
+      </div>
+      <hr>
+      <div class="d-flex flex-wrap justify-content-between gap-2">
+        <span>&copy; <span id="yr"></span> Mokoena Logistics (Pty) Ltd</span>
+        <span>Mokoena Logistics is a fictional company used for cybersecurity training.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

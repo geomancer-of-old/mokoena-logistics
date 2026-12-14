@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Bulk booking{% endblock %}
+{% block content %}
+<div class="row g-5">
+  <div class="col-lg-6">
+    <h1 class="h2 mb-3">Bulk booking</h1>
+    <p class="lead-t">Upload a CSV file to book up to 200 next-day parcels at once. Nothing is booked unless every row is valid.</p>
+
+    {% if errors %}
+    <div class="portal-error mb-3" role="alert">
+      <strong>We couldn't book this file:</strong>
+      <ul class="mb-0 mt-2">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data" class="svc-card p-4">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="bFile" class="form-label fw-semibold">CSV file</label>
+      <input id="bFile" name="file" type="file" accept=".csv,text/csv" class="form-control mb-3" required>
+      <button class="btn btn-teal" type="submit"><i class="bi bi-upload me-1"></i> Upload and book</button>
+    </form>
+  </div>
+  <div class="col-lg-6">
+    <h2 class="h5">File format</h2>
+    <p class="muted">The first row must contain these column names, in this order:</p>
+    <pre class="code-box">{{ columns|join(',') }}
+Thandi Mokoena,082 000 1234,12 Oak Street,Bedfordview,Germiston,2.5,parcel</pre>
+    <ul class="muted small">
+      <li><code>weight_kg</code>: 0.1 to 30</li>
+      <li><code>service</code>: <code>documents</code> or <code>parcel</code></li>
+      <li>Save the file as UTF-8 CSV, up to 256 KB.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

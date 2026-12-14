@@ -1,0 +1,42 @@
+# Production deployment on mk-web01.
+#
+# MySQL and Nginx run directly on the server; only the app runs in a container.
+# The app uses the host's network, so it reaches MySQL on 127.0.0.1:3306 and Nginx
+# reaches it on 127.0.0.1:8000. Nothing is published on a public interface.
+#
+# Files on the server:
+#   /opt/mokoena/docker-compose.yml   this file
+#   /opt/mokoena/.env                 secrets (chmod 600), copied from .env.example
+#   /opt/mokoena/app/                 app source (see the volume note below)
+#
+# Start / update:
+#   cd /opt/mokoena && docker compose pull && docker compose up -d
+
+name: mokoena
+
+services:
+  app:
+    image: ghcr.io/geomancer-of-old/mokoena-app:${APP_VERSION:-1.0.0}
+    network_mode: host
+    env_file: .env
+    environment:
+      BIND: 127.0.0.1:8000
+      WORKERS: "3"
+    volumes:
+      # Runs the code in /opt/mokoena/app instead of the copy baked into the image,
+      # so changes to the source on the server take effect after `docker compose restart`.
+      # Remove this line to run exactly what's in the image.
+      - ./app/mokoena:/app/mokoena:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
